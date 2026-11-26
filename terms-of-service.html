@@ -1,96 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service - mFk Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hizmet Şartları | Terms of Service — mFk Games</title>
+    <meta name="description" content="mFk Games resmi Hizmet Şartları (Terms of Service). Web sitemiz ve mobil oyunlarımız için kullanım koşulları.">
+    <link rel="canonical" href="https://mfkgames.github.io/terms-of-service.html">
+    <meta name="theme-color" content="#07090e">
+    <link rel="icon" href="https://mfkgames.github.io/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="https://mfkgames.github.io/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://mfkgames.github.io/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-dark: #07090e;
+            --card-bg: #0d121f;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --cyan: #00d2ff;
+            --green: #25f488;
+            --pink: #ff2a85;
+            --text-title: #ffffff;
+            --text-body: #cbd5e1;
+            --text-sub: #94a3b8;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f4f6f8;
+            background-color: var(--bg-dark);
+            color: var(--text-body);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            padding: 30px 20px 60px;
+            min-height: 100vh;
         }
         .container {
-            background: #ffffff;
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
             padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-top: 20px;
-            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
         }
         .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #3498db;
+            color: var(--cyan);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
         }
         .back-link:hover {
+            color: #fff;
             text-decoration: underline;
         }
+        .lang-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px;
+            gap: 4px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--cyan);
+            color: #07090e;
+        }
+        .banner-wrap {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .banner-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.15);
+        }
         h1 {
-            color: #1a1a1a;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 12px;
+            color: var(--text-title);
             font-size: 28px;
-            margin-top: 0;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        .last-update {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+            font-style: italic;
         }
         h2 {
-            color: #2c3e50;
-            font-size: 20px;
-            margin-top: 30px;
-            border-left: 4px solid #3498db;
-            padding-left: 10px;
+            color: var(--cyan);
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        p, li {
+        p {
+            margin-bottom: 16px;
             font-size: 15px;
-            color: #555;
+            color: var(--text-body);
         }
         ul {
-            padding-left: 20px;
+            margin-bottom: 20px;
+            padding-left: 24px;
         }
         li {
             margin-bottom: 8px;
+            font-size: 14.5px;
         }
         a {
-            color: #3498db;
+            color: var(--cyan);
             text-decoration: none;
         }
         a:hover {
             text-decoration: underline;
         }
-        .date {
-            font-style: italic;
-            color: #888;
-            margin-bottom: 30px;
+        .highlight-box {
+            background: rgba(0, 210, 255, 0.05);
+            border-left: 4px solid var(--cyan);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .highlight-box.apple {
+            border-left-color: var(--green);
+            background: rgba(37, 244, 136, 0.05);
         }
         footer {
             margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
             text-align: center;
             font-size: 13px;
-            color: #999;
-            border-top: 1px solid #eaeaea;
-            padding-top: 20px;
+            color: var(--text-sub);
+        }
+        .lang-section {
+            display: none;
+        }
+        .lang-section.active {
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 18px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            h2 {
+                font-size: 17px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="https://mfkgames.github.io/" class="back-link">&larr; Back to mFk Games</a>
-        <h1>Terms of Service</h1>
-        <p class="date">Last updated: October 27, 2026</p>
 
-        <p>Welcome to <strong>mFk Games</strong> (accessible via <a href="https://mfkgames.github.io/" target="_blank">https://mfkgames.github.io/</a>). By accessing this website or by downloading, installing, or playing our mobile games and applications, you agree to be bound by these Terms of Service. If you do not agree to all of these terms, please do not use our website or services.</p>
+<div class="container">
+    <div class="header-nav">
+        <a href="https://mfkgames.github.io/" class="back-link">
+            <span>&#8592;</span> <span id="backText">Ana Sayfaya Dön</span>
+        </a>
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btnTR" onclick="setLang('tr', true)">Türkçe</button>
+            <button class="lang-btn" id="btnEN" onclick="setLang('en', true)">English</button>
+        </div>
+    </div>
+
+    <div class="banner-wrap">
+        <img src="og-image.png" alt="mFk Games" class="banner-img">
+    </div>
+
+    <!-- TÜRKÇE BÖLÜM -->
+    <div id="section-tr" class="lang-section active">
+        <h1>Hizmet Şartları</h1>
+        <p class="last-update">Son Güncelleme: 12 Kasım 2026</p>
+
+        <p><strong>mFk Games</strong>'e (<a href="https://mfkgames.github.io/">https://mfkgames.github.io/</a>) hoş geldiniz. Bu web sitesine erişerek veya mobil oyunlarımızı ve uygulamalarımızı indirerek, yükleyerek ya da oynayarak bu Hizmet Şartları'nı kabul etmiş olursunuz. Bu şartların tamamını kabul etmiyorsanız web sitemizi ve hizmetlerimizi kullanmamanızı rica ederiz.</p>
+
+        <h2>1. Fikri Mülkiyet Hakları</h2>
+        <p>Bu web sitesinde ve oyunlarımızda ya da uygulamalarımızda yer alan tüm içerik, özellik ve işlevler (kaynak kodu, yazılım, oyun mekanikleri, arayüzler, grafikler, tasarımlar, çizimler, 2D piksel art, sprite'lar, ses, müzik ve metinler dahil) münhasıran <strong>mFk Games</strong>'e aittir; uluslararası telif hakkı, marka ve diğer fikri mülkiyet mevzuatıyla korunmaktadır.</p>
+        <p>Aşağıdaki eylemler kesinlikle yasaktır:</p>
+        <ul>
+            <li>Oyun varlıklarını, sprite'ları veya web sitesi içeriğini açık yazılı izin olmaksızın kopyalamak, yeniden dağıtmak, yayımlamak veya değiştirmek.</li>
+            <li>Uygulamalarımızı kaynak koduna dönüştürmek, tersine mühendislik işlemine tabi tutmak, parçalarına ayırmak veya kaynak kodunu elde etmeye çalışmak.</li>
+            <li>Varlıklarımızı, oyun adlarımızı veya fikri mülkiyetimizi izinsiz olarak ticari amaçlarla kullanmak.</li>
+        </ul>
+
+        <h2>2. Üçüncü Taraf Mağaza ve Medya Şartları</h2>
+        <p>Mobil uygulamalarımız, Google Play ve Apple App Store gibi resmi kanallar üzerinden dağıtılmaktadır. Uygulamalarımızı bu platformlardan indirirken veya kullanırken aşağıdaki şartları da kabul etmiş olursunuz:</p>
+        <ul>
+            <li>iOS indirmeleri için Apple Medya Hizmetleri Şartları ve Apple Standart Son Kullanıcı Lisans Sözleşmesi (EULA).</li>
+            <li>Android indirmeleri için Google Play Hizmet Şartları.</li>
+        </ul>
+
+        <h2>3. Garanti Reddi</h2>
+        <p>Web sitemiz, oyunlarımız ve uygulamalarımız, açık veya zımni hiçbir garanti verilmeksizin "OLDUĞU GİBİ" ve "MEVCUT OLDUĞU ŞEKLİYLE" sunulur. mFk Games, hizmetlerin veya oyunların kesintisiz, güvenli, hatasız ya da her mobil cihazla tam uyumlu olacağını garanti etmez. Uygulamalarımızın kullanımından doğan sorumluluk tamamen size aittir.</p>
+
+        <h2>4. Sorumluluğun Sınırlandırılması</h2>
+        <p>Yürürlükteki mevzuatın izin verdiği azami ölçüde mFk Games; web sitemize veya oyunlarımıza erişmenizden, bunları kullanmanızdan ya da kullanamamanızdan doğan dolaylı, arızi, özel, sonuç niteliğinde veya cezai zararlardan sorumlu tutulamaz.</p>
+
+        <h2>5. Şartlardaki Değişiklikler</h2>
+        <p>mFk Games, bu Hizmet Şartları'nı dilediği zaman değiştirme veya yenileme hakkını saklı tutar. Değişiklikler, bu sayfada yayımlandığı anda yürürlüğe girer.</p>
+
+        <h2>6. İletişim</h2>
+        <p>Bu Hizmet Şartları'na ilişkin soru ve görüşleriniz için bize aşağıdaki kanallardan ulaşabilirsiniz:</p>
+        <ul>
+            <li><strong>E-posta:</strong> <a href="mailto:mfkgames.support@gmail.com">mfkgames.support@gmail.com</a></li>
+            <li><strong>Web Sitesi:</strong> <a href="https://mfkgames.github.io/">https://mfkgames.github.io/</a></li>
+        </ul>
+    </div>
+
+    <!-- ENGLISH SECTION -->
+    <div id="section-en" class="lang-section">
+        <h1>Terms of Service</h1>
+        <p class="last-update">Last Updated: November 12, 2026</p>
+
+        <p>Welcome to <strong>mFk Games</strong> (<a href="https://mfkgames.github.io/">https://mfkgames.github.io/</a>). By accessing this website or by downloading, installing, or playing our mobile games and applications, you agree to be bound by these Terms of Service. If you do not agree to these terms in their entirety, we kindly ask that you refrain from using our website and services.</p>
 
         <h2>1. Intellectual Property Rights</h2>
-        <p>All content, features, and functionality available on this website and within our games or applications—including but not limited to source code, software, game mechanics, visual interfaces, graphics, designs, artwork, 2D pixel art, sprites, audio, music, and text—are the exclusive property of <strong>mFk Games</strong> and are protected by international copyright, trademark, and other intellectual property laws.</p>
+        <p>All content, features, and functionality available on this website and within our games or applications (including but not limited to source code, software, game mechanics, visual interfaces, graphics, designs, artwork, 2D pixel art, sprites, audio, music, and text) are the exclusive property of <strong>mFk Games</strong> and are protected by international copyright, trademark, and other intellectual property laws.</p>
         <p>You are strictly prohibited from:</p>
         <ul>
             <li>Copying, redistributing, publishing, or modifying any game assets, sprites, or website content without explicit written permission.</li>
@@ -112,18 +271,56 @@
         <p>To the maximum extent permitted by applicable law, mFk Games shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your access to, use of, or inability to use our website or games.</p>
 
         <h2>5. Changes to These Terms</h2>
-        <p>We reserve the right to modify or replace these Terms of Service at any time. Any changes will become effective immediately upon being posted on this page.</p>
+        <p>mFk Games reserves the right to modify or replace these Terms of Service at any time. Changes become effective immediately upon being posted on this page.</p>
 
         <h2>6. Contact Information</h2>
-        <p>If you have any questions or concerns regarding these Terms of Service, please contact us directly:</p>
+        <p>If you have any questions or comments regarding these Terms of Service, please contact us through the channels below:</p>
         <ul>
             <li><strong>Email:</strong> <a href="mailto:mfkgames.support@gmail.com">mfkgames.support@gmail.com</a></li>
-            <li><strong>Website:</strong> <a href="https://mfkgames.github.io/" target="_blank">https://mfkgames.github.io/</a></li>
+            <li><strong>Website:</strong> <a href="https://mfkgames.github.io/">https://mfkgames.github.io/</a></li>
         </ul>
-
-        <footer>
-            <p>&copy; 2026 mFk Games — All rights reserved.</p>
-        </footer>
     </div>
+
+    <footer>
+        <p>&copy; 2026 mFk Games. All rights reserved. &bull; Tüm hakları saklıdır.</p>
+    </footer>
+</div>
+
+<script>
+function setLang(lang, save) {
+    var secTR = document.getElementById('section-tr');
+    var secEN = document.getElementById('section-en');
+    var btnTR = document.getElementById('btnTR');
+    var btnEN = document.getElementById('btnEN');
+    var backText = document.getElementById('backText');
+
+    if (lang === 'en') {
+        secTR.classList.remove('active');
+        secEN.classList.add('active');
+        btnTR.classList.remove('active');
+        btnEN.classList.add('active');
+        backText.textContent = 'Back to Home';
+        document.documentElement.lang = 'en';
+    } else {
+        secEN.classList.remove('active');
+        secTR.classList.add('active');
+        btnEN.classList.remove('active');
+        btnTR.classList.add('active');
+        backText.textContent = 'Ana Sayfaya Dön';
+        document.documentElement.lang = 'tr';
+    }
+    if (save) {
+        try { localStorage.setItem('mfk_lang', lang === 'en' ? 'en' : 'tr'); } catch (e) {}
+    }
+}
+
+(function () {
+    var lang = null;
+    try { lang = localStorage.getItem('mfk_lang'); } catch (e) {}
+    if (!lang) { lang = (navigator.language || 'tr').slice(0, 2).toLowerCase(); }
+    setLang(lang === 'tr' ? 'tr' : 'en');
+})();
+</script>
+
 </body>
 </html>

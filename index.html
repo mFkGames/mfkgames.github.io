@@ -12,20 +12,22 @@
 <meta name="twitter:creator" content="@mfkgamesstudio">
 <meta name="twitter:title" content="mFk Games — Bağımsız Mobil Oyun Geliştiricisi">
 <meta name="twitter:description" content="Mobil platformlar için retro indie oyunlar geliştiren bağımsız geliştirici.">
-<meta name="twitter:image" content="https://mfkgames.github.io/og-image.png">
+<meta name="twitter:image" content="https://mfkgames.github.io/og-cover.png">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mfkgames.github.io/">
 <meta property="og:title" content="mFk Games — Bağımsız Mobil Oyun Geliştiricisi">
 <meta property="og:description" content="Mobil platformlar için retro indie oyunlar geliştiren bağımsız geliştirici.">
-<meta property="og:image" content="https://mfkgames.github.io/og-image.png">
-<meta property="og:image:secure_url" content="https://mfkgames.github.io/og-image.png">
+<meta property="og:image" content="https://mfkgames.github.io/og-cover.png">
+<meta property="og:image:secure_url" content="https://mfkgames.github.io/og-cover.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
+<link rel="canonical" href="https://mfkgames.github.io/">
+<meta name="theme-color" content="#07090e">
+<link rel="icon" href="https://mfkgames.github.io/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://mfkgames.github.io/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://mfkgames.github.io/favicon.png">
 
 <!-- Google Analytics (G-9ZEW07PZZ1) yalnızca çerez onayı sonrası yüklenir; bkz. loadGA() -->
 
@@ -128,9 +130,9 @@ body{background-color:var(--bg-dark);color:var(--text-body);font-family:'Inter',
 .slot-center .arcade-title{font-size:10.5px}
 
 /* FOOTER */
-footer{position:relative;z-index:2;text-align:center;padding:12px 20px;font-size:11px;color:rgba(255,255,255,.35)}
+footer{position:relative;z-index:2;text-align:center;padding:12px 20px;font-size:11px;color:rgba(255,255,255,.55)}
 footer p{margin:0;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;row-gap:2px}
-footer a{color:rgba(255,255,255,.55);text-decoration:none;margin:0 6px;transition:color .2s}
+footer a{color:rgba(255,255,255,.75);text-decoration:none;margin:0 6px;transition:color .2s}
 footer a:hover{color:#fff}
 
 /* AÇILIŞ EKRANI + GLITCH */
@@ -253,7 +255,7 @@ html.calm{--tx:0px;--ty:14px}
   .hero-sub{font-size:16px;margin-bottom:16px}
   .hero-desc{font-size:14px;line-height:1.65;margin:0 auto 34px;max-width:92%}
   .hero-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:300px;margin:0 auto}
-  .btn-modern{width:100%;height:44px;padding:0 8px;font-size:7px;gap:5px;border-radius:6px}
+  .btn-modern{width:100%;height:44px;padding:0 8px;font-size:8px;gap:5px;border-radius:6px}
   .btn-modern svg{width:12px;height:12px}
   .social-wrap,.social-wrap .btn-modern{width:100%}
   .social-menu{left:50%;transform:translateX(-50%);width:90%}
@@ -262,15 +264,15 @@ html.calm{--tx:0px;--ty:14px}
   .showcase-stage{height:350px;width:100%;overflow:hidden}
   .card-stage-container{transform:scale(.78);transform-origin:center center;margin:0 auto}
   footer{padding:10px 10px 12px}
-  footer p{font-size:8.5px;letter-spacing:-.2px}
+  footer p{font-size:10.5px;line-height:1.7}
   footer a{margin:0 3px}
 }
 @media (max-width:420px){.card-stage-container{transform:scale(.72)}}
 @media (max-width:380px){
   .hero-title{font-size:26px}
   .hero-buttons{max-width:280px}
-  .btn-modern{font-size:6.5px}
-  footer p{font-size:7.5px}
+  .btn-modern{font-size:7.5px}
+  footer p{font-size:9.5px}
   .card-stage-container{transform:scale(.66)}
   .showcase-stage{height:300px}
 }
@@ -346,24 +348,24 @@ html.ios .btn-apple{order:-1}
 </svg>
 <div class="synth-floor"><div class="synth-grid"></div></div></div>
 <div class="synth-sky" id="synthSky" aria-hidden="true"></div>
-<canvas id="particleCanvas"></canvas>
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
 
 <div class="lang-bar">
   <div class="lang-wrapper">
     <button class="lang-toggle" id="langBtn" aria-haspopup="true" aria-expanded="false">
       <span>🌐</span><span id="langLabel">TR</span>
     </button>
-    <div class="lang-dropdown" id="langDropdown">
-      <div class="lang-option active" data-lang="tr"><span>🇹🇷</span> Türkçe</div>
-      <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-      <div class="lang-option" data-lang="de"><span>🇩🇪</span> Deutsch</div>
-      <div class="lang-option" data-lang="fr"><span>🇫🇷</span> Français</div>
-      <div class="lang-option" data-lang="es"><span>🇪🇸</span> Español</div>
-      <div class="lang-option" data-lang="it"><span>🇮🇹</span> Italiano</div>
-      <div class="lang-option" data-lang="pt"><span>🇧🇷</span> Português</div>
-      <div class="lang-option" data-lang="ru"><span>🇷🇺</span> Русский</div>
-      <div class="lang-option" data-lang="ja"><span>🇯🇵</span> 日本語</div>
-      <div class="lang-option" data-lang="ar"><span>🇸🇦</span> العربية</div>
+    <div class="lang-dropdown" id="langDropdown" role="listbox">
+      <div class="lang-option active" role="option" data-lang="tr"><span>🇹🇷</span> Türkçe</div>
+      <div class="lang-option" role="option" data-lang="en"><span>🇬🇧</span> English</div>
+      <div class="lang-option" role="option" data-lang="de"><span>🇩🇪</span> Deutsch</div>
+      <div class="lang-option" role="option" data-lang="fr"><span>🇫🇷</span> Français</div>
+      <div class="lang-option" role="option" data-lang="es"><span>🇪🇸</span> Español</div>
+      <div class="lang-option" role="option" data-lang="it"><span>🇮🇹</span> Italiano</div>
+      <div class="lang-option" role="option" data-lang="pt"><span>🇧🇷</span> Português</div>
+      <div class="lang-option" role="option" data-lang="ru"><span>🇷🇺</span> Русский</div>
+      <div class="lang-option" role="option" data-lang="ja"><span>🇯🇵</span> 日本語</div>
+      <div class="lang-option" role="option" data-lang="ar"><span>🇸🇦</span> العربية</div>
     </div>
   </div>
 </div>
@@ -381,7 +383,7 @@ html.ios .btn-apple{order:-1}
         <span id="el-btnPlay">Play</span>
       </a>
 
-      <a href="https://apps.apple.com" target="_blank" rel="noopener" class="btn-modern btn-apple">
+      <a href="https://apps.apple.com/developer/mehmet-fatih-kaya/id6817337510" target="_blank" rel="noopener" class="btn-modern btn-apple">
         <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.83 1.04.08 2.07-.52 2.7-1.29z"/></svg>
         <span id="el-btnApple">Apple</span>
       </a>
@@ -395,29 +397,30 @@ html.ios .btn-apple{order:-1}
           <div class="social-item">
             <div class="social-header">TikTok ▸</div>
             <div class="social-sub-list">
-              <a class="social-link" href="https://www.tiktok.com/@fruittherapytv?_r=1&_t=ZS-972chLRsk9C" target="_blank" rel="noopener">Fruit Therapy</a>
-              <a class="social-link" href="https://www.tiktok.com/@mfkgamesstudio?_r=1&_t=ZS-972ck7fFEjy" target="_blank" rel="noopener">mFk Games</a>
+              <a class="social-link" href="https://www.tiktok.com/@fruittherapytv" target="_blank" rel="noopener">Fruit Therapy</a>
+              <a class="social-link" href="https://www.tiktok.com/@mfkgamesstudio" target="_blank" rel="noopener">mFk Games</a>
             </div>
           </div>
           <div class="social-item">
             <div class="social-header">X (Twitter) ▸</div>
             <div class="social-sub-list">
-              <a class="social-link" href="https://x.com/mfkgamesstudio?s=11&t=v2SDbwto6wAJ5NtbH01bTw" target="_blank" rel="noopener">mFk Games</a>
+              <a class="social-link" href="https://x.com/mfkgamesstudio" target="_blank" rel="noopener">mFk Games</a>
             </div>
           </div>
           <div class="social-item">
             <div class="social-header">Instagram ▸</div>
             <div class="social-sub-list">
-              <a class="social-link" href="https://www.instagram.com/mfkgamess?igsh=dml5bTNyeHVmcmhs&utm_source=qr" target="_blank" rel="noopener">mFk Games</a>
-              <a class="social-link" href="https://www.instagram.com/fruittherapytv?igsh=MWZwOTd4cnpnMTBsdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">Fruit Therapy</a>
+              <a class="social-link" href="https://www.instagram.com/mfkgamess" target="_blank" rel="noopener">mFk Games</a>
+              <a class="social-link" href="https://www.instagram.com/fruittherapytv" target="_blank" rel="noopener">Fruit Therapy</a>
             </div>
           </div>
           <div class="social-item">
             <div class="social-header">YouTube ▸</div>
             <div class="social-sub-list">
               <a class="social-link" href="https://www.youtube.com/@mFkGamesStudio" target="_blank" rel="noopener">mFk Games</a>
-              <a class="social-link" href="https://youtube.com/@fruittherapytv?si=Dwrbtfa-tMhNpDFq" target="_blank" rel="noopener">Fruit Therapy</a>
-              <a class="social-link" href="https://youtube.com/@tinyloopword?si=S8yvkhF1vHMZAzk0" target="_blank" rel="noopener">Tinyloop</a>
+              <a class="social-link" href="https://www.youtube.com/@fruittherapytv" target="_blank" rel="noopener">Fruit Therapy</a>
+              <a class="social-link" href="https://www.youtube.com/@tinyloopword" target="_blank" rel="noopener">Tinyloop</a>
+              <a class="social-link" href="https://www.youtube.com/@TheMischiefMask" target="_blank" rel="noopener">TheMischiefMask</a>
             </div>
           </div>
         </div>
@@ -690,21 +693,21 @@ var fallbackGames=[
 ["MazeRush","mazerush"],["Metro Dash","metrodash"],["mFk Farm","mfkfarm"],["Mital","mital"],["Neon Cave","neoncave"],
 ["Neon Dodge","neondodge"],["NikoX","nikox"],["Nova Storm","novastrom"],["Raider Protocol","raiderprotocol"],["RetroStride","retrostride"],
 ["Shadow Loop","shadowloop"],["Sinir","sinir"],["Sky Defender","SkyDefender"],["Sky Strike","skystrike"],["SuperCar","supercar"],
-["TimeLoock","timeloock"],["Troll","troll"],["TurfWars","TurfWars"],["Void Runner","VoidRunner"],["Void Crawler","voidcrawler"]
+["TimeLoock","timeloock"],["TownCraft","towncraft"],["Troll","troll"],["TurfWars","TurfWars"],["Void Runner","VoidRunner"],["Void Crawler","voidcrawler"]
 ].map(function(g){var p='com.mfk.'+g[1];return{title:g[0],pkg:p,category:'oyun',icon:ICON_BASE+p+'.png'}});
 
 // ── 10 DİL ──
 var i18n={
  tr:{label:"TR",badge:"▶ OYUN GELİŞTİRİCİ",heroSub:"Bağımsız Mobil Oyun Geliştiricisi",heroDesc:"Mobil platformlar için eğlenceli, sade ve her yaşa uygun oyunlar geliştiriyorum. Tasarımdan kodlamaya tüm süreci üstleniyor, 2D-3D piksel art tarzındaki retro projelerimle nostaljik bir indie oyun deneyimi sunuyorum.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Bağlantılar",btnContact:"İletişim",privacy:"Gizlilik Politikası",terms:"Hizmet Şartları",copyright:"Tüm hakları saklıdır.",dir:"ltr"},
- en:{label:"EN",badge:"▶ PLAYER ONE",heroSub:"Indie Mobile Game Developer",heroDesc:"Indie developer crafting fun, minimalist retro experiences for mobile. Covering everything from art design to code with nostalgic pixel art touch.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Contact",privacy:"Privacy Policy",terms:"Terms of Service",copyright:"All rights reserved.",dir:"ltr"},
- de:{label:"DE",badge:"▶ SPIELER EINS",heroSub:"Spielentwickler",heroDesc:"Unabhängiger Entwickler von mobilen Spielen. Ich liebe es, unterhaltsame Erlebnisse für alle Altersgruppen zu schaffen.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Kontakt",privacy:"Datenschutzerklärung",terms:"Nutzungsbedingungen",copyright:"Alle Rechte vorbehalten.",dir:"ltr"},
- fr:{label:"FR",badge:"▶ JOUEUR UN",heroSub:"Développeur de Jeux",heroDesc:"Développeur indépendant de jeux mobiles. J'adore créer des expériences amusantes et simples pour tous les âges.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Liens",btnContact:"Contact",privacy:"Politique de confidentialité",terms:"Conditions d'utilisation",copyright:"Tous droits réservés.",dir:"ltr"},
- es:{label:"ES",badge:"▶ JUGADOR UNO",heroSub:"Desarrollador de Juegos",heroDesc:"Desarrollador independiente de juegos móviles. Me encanta crear experiencias divertidas y simples para todas las edades.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Enlaces",btnContact:"Contacto",privacy:"Política de privacidad",terms:"Términos del servicio",copyright:"Todos los derechos reservados.",dir:"ltr"},
- it:{label:"IT",badge:"▶ GIOCATORE UNO",heroSub:"Sviluppatore di Giochi",heroDesc:"Sviluppatore indipendente di giochi mobile. Amo creare esperienze divertenti e semplici per tutte le età.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Link",btnContact:"Contatti",privacy:"Informativa sulla privacy",terms:"Termini di servizio",copyright:"Tutti i diritti riservati.",dir:"ltr"},
- pt:{label:"PT",badge:"▶ JOGADOR UM",heroSub:"Desenvolvedor de Jogos",heroDesc:"Desenvolvedor independente de jogos mobile. Adoro criar experiências divertidas e simples para todas as idades.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Contato",privacy:"Política de privacidade",terms:"Termos de serviço",copyright:"Todos os direitos reservados.",dir:"ltr"},
- ru:{label:"RU",badge:"▶ ИГРОК ОДИН",heroSub:"Разработчик игр",heroDesc:"Независимый разработчик мобильных игр. Люблю создавать весёлые и простые игры для любого возраста.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Ссылки",btnContact:"Контакт",privacy:"Политика конфиденциальности",terms:"Условия использования",copyright:"Все права защищены.",dir:"ltr"},
- ja:{label:"JP",badge:"▶ プレイヤーワン",heroSub:"ゲーム開発者",heroDesc:"モバイルゲームを開発するインディー開発者。楽しくシンプルな体験を提供します。",btnPlay:"Play",btnApple:"Apple",btnSocial:"リンク",btnContact:"お問い合わせ",privacy:"プライバシーポリシー",terms:"利用規約",copyright:"All rights reserved.",dir:"ltr"},
- ar:{label:"AR",badge:"▶ اللاعب الأول",heroSub:"مطور ألعاب",heroDesc:"مطور مستقل للألعاب المحمولة. أحب إنشاء تجارب ممتعة وبسيطة لجميع الأعمار.",btnPlay:"Play",btnApple:"Apple",btnSocial:"روابط",btnContact:"تواصل",privacy:"سياسة الخصوصية",terms:"شروط الخدمة",copyright:"جميع الحقوق محفوظة.",dir:"rtl"}
+ en:{label:"EN",badge:"▶ GAME DEVELOPER",heroSub:"Indie Mobile Game Developer",heroDesc:"I build fun, simple mobile games for all ages. I handle the whole process from design to code, offering a nostalgic indie experience through my retro projects in 2D-3D pixel art style.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Contact",privacy:"Privacy Policy",terms:"Terms of Service",copyright:"All rights reserved.",dir:"ltr"},
+ de:{label:"DE",badge:"▶ SPIELENTWICKLER",heroSub:"Unabhängiger Mobile-Game-Entwickler",heroDesc:"Ich entwickle unterhaltsame, schlichte Mobile-Games für jedes Alter. Vom Design bis zum Code übernehme ich den gesamten Prozess und biete mit meinen Retro-Projekten im 2D-3D-Pixel-Art-Stil ein nostalgisches Indie-Spielerlebnis.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Kontakt",privacy:"Datenschutzerklärung",terms:"Nutzungsbedingungen",copyright:"Alle Rechte vorbehalten.",dir:"ltr"},
+ fr:{label:"FR",badge:"▶ DÉVELOPPEUR DE JEUX",heroSub:"Développeur indépendant de jeux mobiles",heroDesc:"Je développe des jeux mobiles amusants, simples et adaptés à tous les âges. Du design au code, je prends en charge tout le processus et propose, avec mes projets rétro en pixel art 2D-3D, une expérience de jeu indé nostalgique.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Liens",btnContact:"Contact",privacy:"Politique de confidentialité",terms:"Conditions d'utilisation",copyright:"Tous droits réservés.",dir:"ltr"},
+ es:{label:"ES",badge:"▶ DESARROLLADOR DE JUEGOS",heroSub:"Desarrollador independiente de juegos móviles",heroDesc:"Desarrollo juegos móviles divertidos, sencillos y aptos para todas las edades. Me encargo de todo el proceso, del diseño al código, y ofrezco una experiencia indie nostálgica con mis proyectos retro en pixel art 2D-3D.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Enlaces",btnContact:"Contacto",privacy:"Política de privacidad",terms:"Términos del servicio",copyright:"Todos los derechos reservados.",dir:"ltr"},
+ it:{label:"IT",badge:"▶ SVILUPPATORE DI GIOCHI",heroSub:"Sviluppatore indipendente di giochi mobile",heroDesc:"Sviluppo giochi mobile divertenti, semplici e adatti a ogni età. Seguo l'intero processo, dal design al codice, e offro un'esperienza indie nostalgica con i miei progetti retrò in pixel art 2D-3D.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Link",btnContact:"Contatti",privacy:"Informativa sulla privacy",terms:"Termini di servizio",copyright:"Tutti i diritti riservati.",dir:"ltr"},
+ pt:{label:"PT",badge:"▶ DESENVOLVEDOR DE JOGOS",heroSub:"Desenvolvedor independente de jogos mobile",heroDesc:"Desenvolvo jogos mobile divertidos, simples e para todas as idades. Cuido de todo o processo, do design ao código, e ofereço uma experiência indie nostálgica com meus projetos retrô em pixel art 2D-3D.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Links",btnContact:"Contato",privacy:"Política de privacidade",terms:"Termos de serviço",copyright:"Todos os direitos reservados.",dir:"ltr"},
+ ru:{label:"RU",badge:"▶ РАЗРАБОТЧИК ИГР",heroSub:"Независимый разработчик мобильных игр",heroDesc:"Я создаю весёлые и простые мобильные игры для любого возраста. Веду весь процесс от дизайна до кода и дарю ностальгический инди-опыт в своих ретро-проектах в стиле 2D-3D пиксель-арта.",btnPlay:"Play",btnApple:"Apple",btnSocial:"Ссылки",btnContact:"Контакт",privacy:"Политика конфиденциальности",terms:"Условия использования",copyright:"Все права защищены.",dir:"ltr"},
+ ja:{label:"JP",badge:"▶ ゲーム開発者",heroSub:"インディーモバイルゲーム開発者",heroDesc:"あらゆる年齢層が楽しめる、シンプルで楽しいモバイルゲームを開発しています。デザインからコーディングまですべてを手がけ、2D・3Dピクセルアート風のレトロ作品でノスタルジックなインディーゲーム体験をお届けします。",btnPlay:"Play",btnApple:"Apple",btnSocial:"リンク",btnContact:"お問い合わせ",privacy:"プライバシーポリシー",terms:"利用規約",copyright:"無断複写・転載を禁じます。",dir:"ltr"},
+ ar:{label:"AR",badge:"▶ مطور ألعاب",heroSub:"مطور ألعاب جوال مستقل",heroDesc:"أطوّر ألعاب جوال ممتعة وبسيطة تناسب جميع الأعمار. أتولى العملية كاملة من التصميم إلى البرمجة، وأقدّم تجربة ألعاب مستقلة تبعث على الحنين عبر مشاريعي الريترو بأسلوب البكسل آرت ثنائي وثلاثي الأبعاد.",btnPlay:"Play",btnApple:"Apple",btnSocial:"روابط",btnContact:"تواصل",privacy:"سياسة الخصوصية",terms:"شروط الخدمة",copyright:"جميع الحقوق محفوظة.",dir:"rtl"}
 };
 
 var cardT={
@@ -714,7 +717,7 @@ var cardT={
 };
 
 // ── MAĞAZA: cihaza göre ──
-var APPLE_URL='https://apps.apple.com'; // TEK YER: Apple geliştirici linkini buraya yazın
+var APPLE_URL='https://apps.apple.com/developer/mehmet-fatih-kaya/id6817337510'; // TEK YER: Apple geliştirici linkini buraya yazın
 var UA=navigator.userAgent||'';
 var isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/i.test(UA);
@@ -724,10 +727,10 @@ var iosGames=[
   {title:"Kahve Falı",pkg:"com.mfk.kahvefali",iosUrl:""},
   {title:"Astroficyus",pkg:"com.mfk.astroficyus",iosUrl:""},
   {title:"TownCraft",pkg:"com.mfk.towncraft",iosUrl:""},
-  {title:"TurfWars",pkg:"com.mfk.TurfWars",iosUrl:""},
+  {title:"TurfWars",pkg:"com.mfk.TurfWars",iosUrl:"https://apps.apple.com/us/app/turfwarss/id6817745022"},
   {title:"Breakout",pkg:"com.mfk.breakout",iosUrl:""},
   {title:"Locked",pkg:"com.mfk.locked",iosUrl:""},
-  {title:"Chessborn",pkg:"com.mfk.chessborn",iosUrl:""},
+  {title:"ChessBorn",pkg:"com.mfk.chessborn",iosUrl:""},
   {title:"ForceNeo",pkg:"com.mfk.forceneo",iosUrl:""},
   {title:"Oyun Sepeti",pkg:"com.mfk.oyunsepeti",iosUrl:""},
   {title:"Nefes",pkg:"com.mfk.nefes",iosUrl:""},
@@ -735,7 +738,7 @@ var iosGames=[
   {title:"mFk Farm",pkg:"com.mfk.mfkfarm",iosUrl:""},
   {title:"Neon Cave",pkg:"com.mfk.neoncave",iosUrl:""},
   {title:"NikoX",pkg:"com.mfk.nikox",iosUrl:""},
-  {title:"Rider Protocol",pkg:"com.mfk.raiderprotocol",iosUrl:""}
+  {title:"Raider Protocol",pkg:"com.mfk.raiderprotocol",iosUrl:""}
 ].map(function(g){return{title:g.title,pkg:g.pkg,category:'oyun',icon:ICON_BASE+g.pkg+'.png',iosUrl:g.iosUrl}});
 
 // ── KART SİSTEMİ: oyun karta bağlı, renk slota bağlı ──
@@ -748,7 +751,7 @@ var nextIdx=3,currentLang='tr',rotateInterval=null;
 var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ICON_FALLBACK='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#151a28"/><text x="32" y="43" font-size="28" text-anchor="middle" fill="#94a3b8">▶</text></svg>');
 
-var PKG_CASE={skydefender:'SkyDefender',turfwars:'TurfWars',voidrunner:'VoidRunner',lullababy:'LullaBaby',smartremote:'SmartRemote'};
+var PKG_CASE={falleternal:'Falleternal',nikox:'NikoX',towncraft:'TownCraft',skydefender:'SkyDefender',turfwars:'TurfWars',voidrunner:'VoidRunner',lullababy:'LullaBaby',smartremote:'SmartRemote'};
 function fixPkg(p){
   var m=/^com\.mfk\.(.+)$/.exec(p||'');
   return (m&&PKG_CASE[m[1].toLowerCase()])?'com.mfk.'+PKG_CASE[m[1].toLowerCase()]:(p||'');
@@ -885,7 +888,7 @@ langOptions.forEach(function(opt){
   opt.setAttribute('tabindex','0');
   function pick(){applyLang(opt.getAttribute('data-lang'),true);closeMenus()}
   opt.addEventListener('click',pick);
-  opt.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pick()}});
+  opt.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
 });
 
 // ── ÇEREZ ONAYI: GA4 yalnızca "Kabul et" sonrası yüklenir ──
