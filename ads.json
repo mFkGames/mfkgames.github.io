@@ -6,6 +6,12 @@
     "icon": "https://raw.githubusercontent.com/mFkGames/mfkgames.github.io/main/icons/com.mfk.areacapture.png"
   },
   {
+    "title": "Antroll",
+    "pkg": "com.mfk.sinir",
+    "category": "oyun",
+    "icon": "https://raw.githubusercontent.com/mFkGames/mfkgames.github.io/main/icons/com.mfk.sinir.png"
+  },
+  {
     "title": "ASTROFiCYUS: Astrology & Tarot",
     "pkg": "com.mfk.astroficyus",
     "category": "yetiskin",
@@ -238,12 +244,6 @@
     "pkg": "com.mfk.shadowloop",
     "category": "oyun",
     "icon": "https://raw.githubusercontent.com/mFkGames/mfkgames.github.io/main/icons/com.mfk.shadowloop.png"
-  },
-  {
-    "title": "Sinir",
-    "pkg": "com.mfk.sinir",
-    "category": "oyun",
-    "icon": "https://raw.githubusercontent.com/mFkGames/mfkgames.github.io/main/icons/com.mfk.sinir.png"
   },
   {
     "title": "Sky Defender",
