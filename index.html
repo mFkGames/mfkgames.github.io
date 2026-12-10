@@ -744,7 +744,7 @@ var UA=navigator.userAgent||'';
 var isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/i.test(UA);
 
-// ── 15 iOS OYUNU (iPhone / iPad kullanıcıları için) ──
+// ── 16 iOS OYUNU (iPhone / iPad kullanıcıları için) ──
 var iosGames=[
   {title:"Kahve Falı",pkg:"com.mfk.kahvefali",iosUrl:""},
   {title:"Astroficyus",pkg:"com.mfk.astroficyus",iosUrl:""},
@@ -760,7 +760,8 @@ var iosGames=[
   {title:"mFk Farm",pkg:"com.mfk.mfkfarm",iosUrl:"https://apps.apple.com/us/app/mfkfarm/id6818281737"},
   {title:"Neon Cave",pkg:"com.mfk.neoncave",iosUrl:"https://apps.apple.com/us/app/neoncave/id6818473222"},
   {title:"NikoX",pkg:"com.mfk.nikox",iosUrl:""},
-  {title:"Raider Protocol",pkg:"com.mfk.raiderprotocol",iosUrl:""}
+  {title:"Raider Protocol",pkg:"com.mfk.raiderprotocol",iosUrl:""},
+  {title:"Math Mastery",pkg:"com.mfk.mathmastery",iosUrl:"https://apps.apple.com/us/app/math-mastery-challenge/id6836914365"}
 ].map(function(g){return{title:g.title,pkg:g.pkg,category:'oyun',icon:ICON_BASE+g.pkg+'.png',iosUrl:g.iosUrl}});
 
 // ── KART SİSTEMİ: oyun karta bağlı, renk slota bağlı ──
