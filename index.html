@@ -341,6 +341,26 @@ html.ios .btn-apple{order:-1}
   .card-stage-container{transition:rotate .25s ease-out}
 }
 
+/* KART İÇİ İYİLEŞTİRMELER */
+.hud-tag{color:rgba(255,255,255,.65)}
+.game-play-badge{color:#e2e8f0}
+.game-play-badge span{opacity:.9}
+.hud-coin{animation:coinBlink 1.2s steps(2,start) infinite}
+@keyframes coinBlink{50%{opacity:.15}}
+.hud-count{font-family:'Press Start 2P',monospace;font-size:5.5px;letter-spacing:.5px;margin-left:6px;color:#00d2ff;color:var(--c);opacity:.9;transition:color .6s}
+html[dir="rtl"] .hud-count{margin-left:0;margin-right:6px}
+.play-cta{position:absolute;right:12px;bottom:9px;display:inline-flex;align-items:center;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1;letter-spacing:.5px;color:#0a0d15;background:#25f488;background:var(--c);padding:6px 8px;border-radius:4px;box-shadow:0 0 12px rgba(37,244,136,.5),0 2px 0 rgba(0,0,0,.6);box-shadow:0 0 12px var(--glow),0 2px 0 rgba(0,0,0,.6);opacity:0;transform:scale(.8);transition:opacity .35s .25s,transform .35s .25s,background-color .6s;pointer-events:none;z-index:7;white-space:nowrap}
+html[dir="rtl"] .play-cta{right:auto;left:12px}
+html[lang="ja"] .play-cta,html[lang="ar"] .play-cta{font-family:'Inter',sans-serif;font-size:10px;font-weight:800}
+.slot-center .play-cta{opacity:1;transform:none;animation:ctaPulse 1.6s ease-in-out infinite}
+@keyframes ctaPulse{50%{filter:brightness(1.25)}}
+.slot-center .game-icon-box{box-shadow:0 0 14px rgba(37,244,136,.5),0 4px 15px rgba(0,0,0,.7);box-shadow:0 0 14px var(--glow),0 4px 15px rgba(0,0,0,.7)}
+.game-icon-box::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-15deg);pointer-events:none;opacity:0}
+.slot-center .game-icon-box::after{opacity:1;animation:iconShine 3.8s ease-in-out infinite}
+@keyframes iconShine{0%,65%{left:-70%}100%{left:140%}}
+@media (min-width:901px){.play-cta{font-size:8px;padding:7px 9px}.hud-count{font-size:7px}}
+@media (prefers-reduced-motion:reduce){.hud-coin,.slot-center .play-cta,.slot-center .game-icon-box::after{animation:none}}
+
 /* ÖNDEKİ KARTI TUTUP AT */
 .arcade-screen{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
 .arcade-screen.slot-center{touch-action:none}
@@ -808,6 +828,9 @@ function fillCard(sc,game,gi){
   sc.href=isIOS?(game.iosUrl||game.ios||game.appStore||APPLE_URL):(game.url||game.link||game.playUrl||game.storeUrl||(game.pkg?'https://play.google.com/store/apps/details?id='+fixPkg(game.pkg):'https://play.google.com/store/apps/developer?id=mFk+Games'));
   title.textContent=game.title.toUpperCase();
   title.setAttribute('title',game.title);
+  fitTitle(sc);
+  var n=loadedGames.length,cnt=sc.querySelector('.hud-count');
+  if(cnt){var no=wrapIdx(gi||0,n)+1;cnt.textContent=(no<10?'0':'')+no+'/'+(n<10?'0':'')+n}
   var list=[],p=fixPkg(game.pkg),i=0;
   ['icon','image','img','iconUrl'].forEach(function(k){if(game[k])list.push(game[k])});
   if(p){list.push('icons/'+p+'.png','https://mfkgames.github.io/icons/'+p+'.png',ICON_BASE+p+'.png')}
@@ -831,8 +854,31 @@ function paintCard(sc){
   sc.querySelector('.game-meta-badge').textContent=cardT[st.badge][currentLang]||cardT[st.badge].en;
   var play=s==='center'?(isIOS?'App Store':'Google Play'):(cardT.play[currentLang]||cardT.play.en);
   sc.querySelector('.game-play-badge').firstChild.nodeValue=play+' ';
+  var cta=sc.querySelector('.play-cta');
+  if(cta)cta.textContent='▶ '+(cardT.play[currentLang]||cardT.play.en).toUpperCase();
   if(!hasCssVars){sc.querySelector('.health-fill').style.width=s==='center'?'90%':(s==='top'?'80%':'60%')}
+  clearTimeout(sc._fitT);sc._fitT=setTimeout(function(){fitTitle(sc)},650); // kart boyutu değişince yeniden sığdır
 }
+
+// Uzun oyun adı kesilmesin: sığana kadar yazıyı küçült
+function fitTitle(sc){
+  var t=sc.querySelector('.arcade-title');
+  t.style.fontSize='';
+  if(!t.clientWidth)return;
+  var fs=parseFloat(getComputedStyle(t).fontSize),min=fs*.6;
+  while(t.scrollWidth>t.clientWidth+1&&fs>min){fs-=.5;t.style.fontSize=fs+'px'}
+}
+
+// Kartlara OYNA düğmesi ve oyun sayacı ekle
+cards.forEach(function(sc){
+  var cnt=document.createElement('span');cnt.className='hud-count';
+  sc.querySelector('.hud-left').appendChild(cnt);
+  var cta=document.createElement('span');cta.className='play-cta';cta.setAttribute('aria-hidden','true');
+  sc.querySelector('.screen-inner').appendChild(cta);
+});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){cards.forEach(fitTitle)})}
+var fitRT=0;
+window.addEventListener('resize',function(){clearTimeout(fitRT);fitRT=setTimeout(function(){cards.forEach(fitTitle)},200)});
 
 function wrapIdx(i,n){return ((i%n)+n)%n}
 var stepLock=false;
