@@ -341,15 +341,10 @@ html.ios .btn-apple{order:-1}
   .card-stage-container{transition:rotate .25s ease-out}
 }
 
-/* VİTRİN OKLARI */
-.stage-nav{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);display:flex;gap:14px;z-index:12;direction:ltr}
-.stage-arrow{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;background:#0e121d;border:2px solid #00d2ff;border-radius:6px;color:#00d2ff;box-shadow:0 0 12px rgba(0,210,255,.35);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .1s;-webkit-tap-highlight-color:transparent}
-.stage-arrow svg{width:18px;height:18px;fill:currentColor}
-.stage-arrow:hover,.stage-arrow:focus-visible{background:#00d2ff;color:#0e121d;box-shadow:0 0 18px rgba(0,210,255,.7);outline:none}
-.stage-arrow:active{transform:translateY(2px)}
-.showcase-stage{touch-action:pan-y}
-@media (max-width:900px){.showcase-stage{height:400px}.stage-nav{bottom:0}.stage-arrow{width:42px;height:42px}}
-@media (max-width:380px){.showcase-stage{height:350px}}
+/* ÖNDEKİ KARTI TUTUP AT */
+.arcade-screen{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
+.arcade-screen.slot-center{touch-action:none}
+.arcade-screen.grab{z-index:9;transition:top .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),border-color .6s,box-shadow .6s}
 
 /* PİKSEL İMLEÇ (yalnızca fareli cihazlar) */
 @media (hover:hover) and (pointer:fine){
@@ -517,13 +512,7 @@ html.ios .btn-apple{order:-1}
           </div>
         </div>
       </a>
-    </div>
-
-    <div class="stage-nav">
-      <button type="button" class="stage-arrow" id="stagePrev" aria-label="Önceki"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M5 1h1v1H5zM4 2h1v1H4zM3 3h1v2H3zM4 5h1v1H4zM5 6h1v1H5z"/></svg></button>
-      <button type="button" class="stage-arrow" id="stageNext" aria-label="Sonraki"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 1h1v1H2zM3 2h1v1H3zM4 3h1v2H4zM3 5h1v1H3zM2 6h1v1H2z"/></svg></button>
-    </div>
-  </div>
+    </div>  </div>
 </main>
 
 <footer>
@@ -849,7 +838,7 @@ function wrapIdx(i,n){return ((i%n)+n)%n}
 var stepLock=false;
 
 // dir=1: ileri (öndeki kart arkaya gider), dir=-1: geri (arkadaki kart öne gelir)
-function stepShowcase(dir){
+function stepShowcase(dir,from){
   if(stepLock)return;
   stepLock=true;setTimeout(function(){stepLock=false},660);
   var front=null;
@@ -866,7 +855,15 @@ function stepShowcase(dir){
       var nx=loadedGames[wrapIdx(dir>0?nextIdx:gi-1,loadedGames.length)];
       if(nx&&nx.icon){new Image().src=nx.icon}
       sc.classList.add('swap','flying');
-      if(sc.animate&&hasIndepTransform&&!reduceMotion){
+      if(from&&sc.animate){
+        var s=from.up?-1:1;
+        sc.animate([
+          {translate:from.x+'px '+from.y+'px',rotate:(s*5)+'deg',scale:'1',opacity:1,offset:0},
+          {translate:(from.x*1.6)+'px '+(s*260)+'px',rotate:(s*14)+'deg',scale:'.85',opacity:0,offset:.45},
+          {translate:'0 0',rotate:'0deg',scale:'.9',opacity:0,offset:.55},
+          {translate:'0 0',rotate:'0deg',scale:'1',opacity:1,offset:1}
+        ],{duration:650,easing:'ease-out'});
+      }else if(sc.animate&&hasIndepTransform&&!reduceMotion){
         var off=dir>0?'150px 20px':'-150px -20px',rot=dir>0?'7deg':'-7deg';
         sc.animate([
           {translate:'0 0',rotate:'0deg',scale:'1',offset:0},
@@ -890,35 +887,63 @@ function startRotation(){
   rotateInterval=setInterval(rotateShowcase,3800);
 }
 
-// ── ELLE GEÇİŞ: oklar, klavye, kaydırma ──
-var navT={
- prev:{tr:"Önceki",en:"Previous",de:"Zurück",fr:"Précédent",es:"Anterior",it:"Precedente",pt:"Anterior",ru:"Назад",ja:"前へ",ar:"السابق"},
- next:{tr:"Sonraki",en:"Next",de:"Weiter",fr:"Suivant",es:"Siguiente",it:"Successivo",pt:"Próximo",ru:"Далее",ja:"次へ",ar:"التالي"}
-};
-var stagePrev=document.getElementById('stagePrev'),stageNext=document.getElementById('stageNext');
+// ── ELLE GEÇİŞ: kartı tutup at, klavye ──
 function manualStep(dir){stepShowcase(dir);startRotation()}
-stagePrev.addEventListener('click',function(){manualStep(-1)});
-stageNext.addEventListener('click',function(){manualStep(1)});
 (function(){
-  var stage=document.querySelector('.showcase-stage'),sx=0,sy=0,tracking=false,swiped=false;
+  var stage=document.querySelector('.showcase-stage'),box=document.getElementById('stageContainer');
   stage.addEventListener('keydown',function(e){
     if(e.key==='ArrowLeft'){e.preventDefault();manualStep(-1)}
     else if(e.key==='ArrowRight'){e.preventDefault();manualStep(1)}
   });
-  stage.addEventListener('touchstart',function(e){
-    if(e.touches.length!==1){tracking=false;return}
-    sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;swiped=false;
-  },{passive:true});
-  stage.addEventListener('touchend',function(e){
-    if(!tracking)return;tracking=false;
-    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
-      swiped=true;setTimeout(function(){swiped=false},400);
-      manualStep(dx<0?1:-1);
-    }
-  },{passive:true});
-  // kaydırma sonrası kartın linki açılmasın
-  stage.addEventListener('click',function(e){if(swiped&&e.target.closest('.arcade-screen')){e.preventDefault();swiped=false}},true);
+
+  // ── ÖNDEKİ KARTI TUTUP AT (fare + dokunma) ──
+  if(!window.PointerEvent||!hasIndepTransform)return;
+  var drag=null,blockClick=false;
+  cards.forEach(function(sc){
+    sc.setAttribute('draggable','false');
+    sc.querySelector('.game-icon-img').setAttribute('draggable','false');
+    sc.addEventListener('dragstart',function(e){e.preventDefault()});
+    sc.addEventListener('pointerdown',function(e){
+      if(sc._pos!==0||stepLock||(e.pointerType==='mouse'&&e.button!==0))return;
+      var r=box.getBoundingClientRect(),k=(r.width/box.offsetWidth)||1;
+      drag={sc:sc,id:e.pointerId,sx:e.clientX,sy:e.clientY,k:k,dx:0,dy:0,moved:false,t:performance.now(),vy:0,ly:e.clientY,lt:performance.now()};
+    });
+  });
+  window.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var sc=drag.sc,dx=(e.clientX-drag.sx)/drag.k,dy=(e.clientY-drag.sy)/drag.k,now=performance.now();
+      if(!drag.moved){
+        if(Math.abs(dx)+Math.abs(dy)<8)return;
+        drag.moved=true;
+        try{sc.setPointerCapture(e.pointerId)}catch(_){}
+        sc.classList.add('grab');
+        clearInterval(rotateInterval);
+      }
+      if(now>drag.lt){drag.vy=(e.clientY-drag.ly)/(now-drag.lt);drag.ly=e.clientY;drag.lt=now}
+      drag.dx=dx;drag.dy=dy;
+      sc.style.translate=(dx*.35).toFixed(1)+'px '+dy.toFixed(1)+'px';
+      sc.style.rotate=Math.max(-12,Math.min(12,dy*.04+dx*.02)).toFixed(2)+'deg';
+  });
+  function end(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var d=drag,sc=d.sc;drag=null;
+      if(!d.moved)return;
+      blockClick=true;setTimeout(function(){blockClick=false},350);
+      var thrown=Math.abs(d.dy)>70||(Math.abs(d.vy)>.5&&Math.abs(d.dy)>20);
+      if(thrown&&e.type!=='pointercancel'&&!stepLock){
+        sc.style.translate='';sc.style.rotate='';
+        stepShowcase(1,{x:d.dx*.35,y:d.dy,up:d.dy<0});
+        setTimeout(function(){sc.classList.remove('grab')},700);
+      }else{
+        sc.classList.remove('grab');   // yumuşakça yerine dönsün
+        sc.style.translate='';sc.style.rotate='';
+      }
+      startRotation();
+  }
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  // sürükleme sonrası kartın linki açılmasın
+  stage.addEventListener('click',function(e){if(blockClick&&e.target.closest('.arcade-screen')){e.preventDefault();e.stopPropagation();blockClick=false}},true);
 })();
 
 // ── MENÜLER ──
@@ -976,10 +1001,7 @@ function applyLang(lang,save){
   document.title=t.heroSub+' — mFk Games';
   document.querySelector('meta[name="description"]').setAttribute('content',t.heroDesc);
   langOptions.forEach(function(o){o.classList.toggle('active',o.getAttribute('data-lang')===lang)});
-  cards.forEach(paintCard);
-  stagePrev.setAttribute('aria-label',navT.prev[lang]||navT.prev.en);
-  stageNext.setAttribute('aria-label',navT.next[lang]||navT.next.en);
-  consentLang(lang);
+  cards.forEach(paintCard);  consentLang(lang);
   if(save){try{localStorage.setItem('mfk_lang',lang)}catch(e){}}
 }
 
