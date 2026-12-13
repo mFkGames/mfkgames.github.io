@@ -378,6 +378,18 @@ html[dir="rtl"] .slot-center .game-info-col{padding-right:0;padding-left:72px}
   .slot-center .game-play-badge{font-size:14px;margin-top:9px}
 }
 
+/* ÜST ŞERİT: biraz daha yüksek, yazılar daha büyük */
+.screen-hud-top{height:26px;padding:0 12px}
+.hud-tag,.hud-count{font-size:7.5px}
+.health-bar{width:36px;height:5px}
+.hud-coin{font-size:9px}
+@media (min-width:901px){
+  .screen-hud-top{height:31px}
+  .hud-tag,.hud-count{font-size:9px}
+  .health-bar{width:42px;height:6px}
+  .hud-coin{font-size:11px}
+}
+
 /* İKONDAN ZEMİN */
 .screen-bg{position:absolute;top:-20%;left:-20%;width:140%;height:140%;background-size:cover;background-position:center;filter:blur(16px) saturate(1.4);opacity:.3;pointer-events:none;z-index:0;transition:opacity .4s}
 .screen-inner::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(10,13,21,.35),rgba(10,13,21,.75));pointer-events:none;z-index:0}
@@ -937,16 +949,32 @@ function paintCard(sc){
     cta.appendChild(document.createTextNode((cardT.play[currentLang]||cardT.play.en).toUpperCase()));
   }
   if(!hasCssVars){sc.querySelector('.health-fill').style.width=s==='center'?'90%':(s==='top'?'80%':'60%')}
-  clearTimeout(sc._fitT);sc._fitT=setTimeout(function(){fitTitle(sc)},650); // kart boyutu değişince yeniden sığdır
+  ctaRoom(sc);
+  clearTimeout(sc._fitT);sc._fitT=setTimeout(function(){ctaRoom(sc);fitTitle(sc)},650); // kart boyutu değişince yeniden sığdır
+}
+
+// OYNA düğmesinin genişliği dile göre değişir: yazılar için yanında yeterli boşluk bırak
+function ctaRoom(sc){
+  var info=sc.querySelector('.game-info-col'),cta=sc.querySelector('.play-cta');
+  info.style.paddingRight='';info.style.paddingLeft='';
+  if(!cta||!sc.classList.contains('slot-center')||!cta.offsetWidth)return;
+  var room=cta.offsetWidth+10+'px';
+  if(document.documentElement.dir==='rtl')info.style.paddingLeft=room;else info.style.paddingRight=room;
 }
 
 // Uzun oyun adı kesilmesin: sığana kadar yazıyı küçült
 function fitTitle(sc){
   var t=sc.querySelector('.arcade-title');
-  t.style.fontSize='';
+  t.style.fontSize='';t.style.whiteSpace='';
   if(!t.clientWidth)return;
-  var fs=parseFloat(getComputedStyle(t).fontSize),min=fs*.6;
-  while(t.scrollWidth>t.clientWidth+1&&fs>min){fs-=.5;t.style.fontSize=fs+'px'}
+  var base=parseFloat(getComputedStyle(t).fontSize),fs=base;
+  // önce tek satırda küçült
+  while(t.scrollWidth>t.clientWidth+1&&fs>base*.75){fs-=.5;t.style.fontSize=fs+'px'}
+  if(t.scrollWidth<=t.clientWidth+1)return;
+  // sığmadıysa iki satıra böl, gerekirse biraz daha küçült
+  fs=base;t.style.fontSize=fs+'px';t.style.whiteSpace='normal';
+  var tooBig=function(){var lh=parseFloat(getComputedStyle(t).lineHeight)||fs*1.3;return t.scrollWidth>t.clientWidth+1||t.scrollHeight>lh*2+2};
+  while(tooBig()&&fs>base*.55){fs-=.5;t.style.fontSize=fs+'px'}
 }
 
 // Kartlara OYNA düğmesi ve oyun sayacı ekle
@@ -959,9 +987,15 @@ cards.forEach(function(sc){
   var bg=document.createElement('span');bg.className='screen-bg';bg.setAttribute('aria-hidden','true');
   inner.insertBefore(bg,inner.firstChild);
 });
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){cards.forEach(fitTitle)})}
+function refitAll(){cards.forEach(function(sc){ctaRoom(sc);fitTitle(sc)})}
+// Yazı tipi geç yüklenip düğme genişlerse boşluğu yeniden ayarla
+if(window.ResizeObserver){
+  var ctaRO=new ResizeObserver(function(es){es.forEach(function(e){var sc=e.target.closest('.arcade-screen');if(sc&&sc.classList.contains('slot-center')){ctaRoom(sc);fitTitle(sc)}})});
+  cards.forEach(function(sc){ctaRO.observe(sc.querySelector('.play-cta'))});
+}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(refitAll)}
 var fitRT=0;
-window.addEventListener('resize',function(){clearTimeout(fitRT);fitRT=setTimeout(function(){cards.forEach(fitTitle)},200)});
+window.addEventListener('resize',function(){clearTimeout(fitRT);fitRT=setTimeout(refitAll,200)});
 
 function wrapIdx(i,n){return ((i%n)+n)%n}
 var stepLock=false;
