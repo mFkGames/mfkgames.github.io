@@ -25,6 +25,7 @@
 <meta property="og:image:height" content="630">
 
 <link rel="canonical" href="https://mfkgames.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mfkgames.github.io/#org", "name": "mFk Games", "url": "https://mfkgames.github.io/", "logo": "https://mfkgames.github.io/favicon.png", "email": "mfkgames.support@gmail.com", "sameAs": ["https://play.google.com/store/apps/developer?id=mFk+Games", "https://apps.apple.com/developer/mehmet-fatih-kaya/id6817337510", "https://www.youtube.com/@mFkGamesStudio", "https://x.com/mfkgamesstudio", "https://www.instagram.com/mfkgamess", "https://www.tiktok.com/@mfkgamesstudio"]}, {"@type": "WebSite", "@id": "https://mfkgames.github.io/#site", "name": "mFk Games", "url": "https://mfkgames.github.io/", "publisher": {"@id": "https://mfkgames.github.io/#org"}}]}</script>
 <meta name="theme-color" content="#07090e">
 <link rel="icon" href="https://mfkgames.github.io/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://mfkgames.github.io/favicon.png">
@@ -834,7 +835,8 @@ var iosGames=[
   {title:"NikoX",pkg:"com.mfk.nikox",iosUrl:""},
   {title:"Raider Protocol",pkg:"com.mfk.raiderprotocol",iosUrl:"https://apps.apple.com/us/app/raiderprotocol/id6818646071"},
   {title:"Math Mastery",pkg:"com.mfk.mathmastery",iosUrl:"https://apps.apple.com/us/app/math-mastery-challenge/id6836914365"}
-].map(function(g){return{title:g.title,pkg:g.pkg,category:'oyun',icon:ICON_BASE+g.pkg+'.png',iosUrl:g.iosUrl}});
+].filter(function(g){return g.iosUrl}) // App Store linki olmayan oyun iPhone'da gösterilmez; linki yazınca kendiliğinden çıkar
+ .map(function(g){return{title:g.title,pkg:g.pkg,category:'oyun',icon:ICON_BASE+g.pkg+'.png',iosUrl:g.iosUrl}});
 
 // ── KART SİSTEMİ: oyun karta bağlı, renk slota bağlı ──
 var loadedGames=(isIOS?iosGames:fallbackGames).slice();
