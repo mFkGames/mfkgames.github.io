@@ -1,4 +1,5 @@
 """Oyun sayfalarının içeriği. Yeni oyun: listeye bir satır ekle, sonra  python _tools/build_games.py
+app: uygulamalar için schema.org kategorisi (oyunlarda boş). icon: ikon dosyası paket adından farklıysa.
 Alanlar: slug, paket adı (büyük/küçük harf önemli), ad, uygulama mı, tür (tr,en), iOS linki,
          tr(özet, açıklama, özellikler), en(özet, açıklama, özellikler)
 paket adı None ise sayfa "yakında" olarak çıkar."""
@@ -16,8 +17,8 @@ IOS = {
 }
 P = ("Bulmaca", "Puzzle"); A = ("Aksiyon", "Action"); S = ("Strateji", "Strategy"); R = ("Arcade", "Arcade")
 D = ("Macera", "Adventure"); U = ("Uygulama", "App")
-def g(slug, pkg, name, genre, tr, en, app=False):
-    return dict(slug=slug, pkg=pkg and "com.mfk." + pkg, name=name, genre=genre, tr=tr, en=en, app=app, ios=IOS.get(slug))
+def g(slug, pkg, name, genre, tr, en, app=False, icon=None):
+    return dict(slug=slug, pkg=pkg and "com.mfk." + pkg, name=name, genre=genre, tr=tr, en=en, app=app, icon=icon, ios=IOS.get(slug))
 GAMES = [
 g("wardrift", None, "Wardrift", ("Gerçek Zamanlı Strateji", "Real-Time Strategy"),
  ("Üs kur, ordunu yönet, süper silahını ateşle. Telefon için gerçek zamanlı strateji oyunu.", "Wardrift'te kaynak toplar, üssünü kurar ve cepheyi doğrudan yönetirsin. Üç taraf farklı oynanır: ABD az sayıda ama dayanıklı ve ileri teknolojili birliklere, Çin ağır zırha ve seri üretime, mFk ise taşınabilen üslere ve tünellere güvenir.", ["Yapay zekâya karşı dört zorluk seviyesi", "Oda koduyla internetten 8 oyuncuya kadar maç", "Aynı Wi-Fi üzerinden internetsiz çok oyunculu", "Görevler, komutan güçleri ve süper silahlar"]),
@@ -84,7 +85,7 @@ g("metro-dash", "metrodash", "Metro Dash", D,
  ("Explore planets as a cute alien and collect the gold.", "Travel through gold-filled regions deep in the galaxy, get past the obstacles and reach the highest score without losing your lives.", ["Different planets", "Colourful graphics", "Exploration and score chasing"])),
 g("mfk-farm", "mfkfarm", "mFk Farm", ("Çiftlik Yönetimi", "Farm Management"),
  ("Hayvanlarını ve çiftlik kayıtlarını tek yerden takip et.", "mFk Farm, çiftliği olanlar için bir takip uygulaması. Hayvanlarını sisteme kaydeder, aşı ve süt gibi verileri güncel tutarsın.", ["Hayvan kaydı ve takibi", "Aşı ve süt kayıtları", "Renkli ve kolay kullanım"]),
- ("Track your animals and farm records in one place.", "mFk Farm is a tracking app for people who run a farm. Register your animals and keep records such as vaccinations and milk up to date.", ["Animal records and tracking", "Vaccination and milk logs", "Colourful and easy to use"]), app=True),
+ ("Track your animals and farm records in one place.", "mFk Farm is a tracking app for people who run a farm. Register your animals and keep records such as vaccinations and milk up to date.", ["Animal records and tracking", "Vaccination and milk logs", "Colourful and easy to use"]), app="BusinessApplication"),
 g("mital", "mital", "Mital", S,
  ("Antik tapınakta geçen gerçek zamanlı kule savunma oyunu.", "Mital Kristali'ni koru: farklı yollardan gelen mitolojik düşman dalgalarını kuleler ve kahramanlarla durdur.", ["Mitolojik kuleler ve kahramanlar", "Kule yükseltmeleri ve özel yetenekler", "Mitolojiden esinlenen düşmanlar"]),
  ("Real-time tower defence set in an ancient temple.", "Protect the Mital Crystal: stop waves of mythological enemies coming down different paths with your towers and heroes.", ["Mythological towers and heroes", "Tower upgrades and special abilities", "Enemies inspired by myths"])),
@@ -96,7 +97,7 @@ g("neon-dodge", "neondodge", "Neon Dodge", R,
  ("Dodge the obstacles, find the rhythm and set a high score.", "Move between shifting platforms by catching the right moment. Every try takes you a little further, or back to the start.", ["Reflexes and timing", "Neon design", "Endless score chase"])),
 g("nikox", "NikoX", "NikoX", ("Yapay Zekâ", "AI"),
  ("Konuştuklarınızı hatırlayan sesli yapay zekâ arkadaşı.", "NikoX ile sesli olarak sohbet edersin. Konuştuklarınızı hatırlar ve zamanla sana göre bir iletişim kurar.", ["Sesli sohbet", "Önceki konuşmaları hatırlama", "Hızlı yanıt"]),
- ("A voice AI companion that remembers your conversations.", "With NikoX you chat out loud. It remembers what you talked about and adapts to you over time.", ["Voice chat", "Remembers past conversations", "Quick replies"]), app=True),
+ ("A voice AI companion that remembers your conversations.", "With NikoX you chat out loud. It remembers what you talked about and adapts to you over time.", ["Voice chat", "Remembers past conversations", "Quick replies"]), app="LifestyleApplication"),
 g("nova-storm", "novastrom", "Nova Storm", A,
  ("Uzay gemini seç, düşman dalgalarına karşı hayatta kal.", "Dengeli Aurora, hızlı Raptor, ağır zırhlı Titan MK, hayalet Phantom X ya da fazladan bomba taşıyan Nova Prime: gemin oyun tarzını belirler.", ["Farklı yetenekleri olan gemiler", "Giderek zorlaşan dalgalar", "Neon grafikler"]),
  ("Choose your starship and survive the enemy waves.", "Balanced Aurora, fast Raptor, heavily armoured Titan MK, ghostly Phantom X or Nova Prime with its extra bombs: your ship sets your play style.", ["Ships with different abilities", "Waves that keep getting harder", "Neon graphics"])),
@@ -145,4 +146,43 @@ g("void-crawler", "voidcrawler", "Void Crawler", A,
 g("void-runner", "VoidRunner", "Void Runner", R,
  ("Neon asteroitlerden kaç, enerji topla ve rekor kır.", "Gemini joystick ile yönlendir, tehlike anında DASH ile hızlan. Oyun ilerledikçe tempo yükselir.", ["Joystick ve DASH kontrolü", "Kombo ve rekor sistemi", "Neon uzay görünümü"]),
  ("Dodge neon asteroids, collect energy and set records.", "Steer your ship with the joystick and use DASH to get out of danger. The pace keeps rising as you go.", ["Joystick and DASH controls", "Combos and records", "Neon space visuals"])),
+g("kahve-fali", "kahvefaliple.app", "Kahve Falı", ("Fal ve Burç", "Fortune & Astrology"),
+ ("Fincanının fotoğrafını çek, kahve falını saniyeler içinde oku.", "Kahve Falı, fincan ve tabak fotoğrafından yapay zekâyla sana özel bir yorum hazırlar. Sanal kurşun dökme, tarot, yıldızname ve rüya tabirleri de aynı uygulamada. Yorumlar eğlence amaçlıdır.", ["Fotoğraflı kahve falı", "Sanal kurşun dökme ve tarot", "Rüya tabirleri", "Günlük burç yorumları ve aşk uyumu"]),
+ ("Take a photo of your coffee cup and read your fortune in seconds.", "Kahve Falı uses AI to turn a photo of your Turkish coffee cup and saucer into a personal reading. Lead pouring, tarot, star readings and dream interpretation are in the same app. Readings are for entertainment.", ["Turkish coffee readings from a photo", "Virtual lead pouring and tarot", "Dream interpretation", "Daily horoscopes and love compatibility"]), app="EntertainmentApplication"),
+g("astroficyus", "astroficyus", "Astroficyus", ("Fal ve Burç", "Fortune & Astrology"),
+ ("Doğum haritanı çıkar, günlük burç ve tarot yorumlarını oku.", "Astroficyus, doğum anındaki gezegen konumlarından doğum haritanı hesaplar; yükselen ve ay burcunu yorumlar. Tarot ve kahve falı da uygulamada. Yorumlar eğlence amaçlıdır.", ["Doğum haritası analizi", "Yükselen ve ay burcu yorumu", "Tarot ve kahve falı"]),
+ ("Get your birth chart, daily horoscope and tarot readings.", "Astroficyus works out your birth chart from the position of the planets when you were born and interprets your rising and moon signs. Tarot and coffee readings are included too. Readings are for entertainment.", ["Birth chart analysis", "Rising and moon sign readings", "Tarot and coffee readings"]), app="LifestyleApplication"),
+g("ruya-kapisi", "ruyakapisi", "Rüya Kapısı", ("Rüya Yorumu", "Dream Journal"),
+ ("Rüyalarını kaydet, yorumla ve sembollerin anlamını öğren.", "Rüya Kapısı'nda gördüğün rüyayı yazar, yorumunu okur ve kişisel rüya günlüğünde saklarsın. Zamanla hangi sembollerin tekrar ettiğini görebilirsin.", ["Rüya yorumları", "Geniş rüya sözlüğü", "Kişisel rüya günlüğü"]),
+ ("Record your dreams, read an interpretation and look up symbols.", "In Rüya Kapısı you write down a dream, read its interpretation and keep it in your own dream journal. Over time you can see which symbols come back.", ["Dream interpretations", "A large dream dictionary", "Personal dream journal"]), app="EntertainmentApplication"),
+g("nefes", "nefes", "Nefes", ("Nefes ve Meditasyon", "Breathing & Meditation"),
+ ("Rehberli nefes egzersizleri, meditasyon ve uyku sesleri.", "Nefes, yoğun bir günün ortasında birkaç dakika durmak ya da uykuya hazırlanmak isteyenler için. Yeni başlayanlara da deneyimlilere de uygun seanslar içerir.", ["Rehberli meditasyon", "Özelleştirilebilir nefes kalıpları", "Uyku için rahatlatıcı sesler"]),
+ ("Guided breathing exercises, meditation and sleep sounds.", "Nefes is for anyone who wants a few quiet minutes in a busy day or help winding down for sleep. It has sessions for beginners and for experienced users.", ["Guided meditation", "Customisable breathing patterns", "Relaxing sounds for sleep"]), app="HealthApplication"),
+g("lullababy", "LullaBaby", "LullaBaby", ("Ninni ve Uyku Sesleri", "Lullabies & Sleep Sounds"),
+ ("Bebekler için ninniler, beyaz gürültü ve doğa sesleri.", "LullaBaby, uyku vaktinde bebeğini sakinleştirecek sesleri tek yerde toplar. Kendi sesini de kaydedebilir, zamanlayıcıyla sesin kendiliğinden kapanmasını sağlayabilirsin.", ["Ninniler ve uyku müzikleri", "Beyaz gürültü ve doğa sesleri", "Anne ve baba ses kaydı", "Otomatik kapanma zamanlayıcısı"]),
+ ("Lullabies, white noise and nature sounds for babies.", "LullaBaby brings soothing bedtime sounds together in one place. You can record your own voice too, and set a timer to switch the sound off.", ["Lullabies and sleep music", "White noise and nature sounds", "Record a parent's voice", "Auto-off timer"]), app="MultimediaApplication"),
+g("neyapsam", "neyapsam", "NeYapsam", ("Yemek Tarifi", "Recipes"),
+ ("Buzdolabını fotoğrafla, elindekilerle yemek tarifi al.", "NeYapsam, buzdolabının fotoğrafından malzemeleri yapay zekâyla tanır ve onlarla yapabileceğin yemekleri önerir.", ["Fotoğraftan malzeme tanıma", "Eldeki malzemeye göre tarif", "Adım adım pişirme"]),
+ ("Take a photo of your fridge and get recipes for what you have.", "NeYapsam uses AI to recognise the ingredients in a photo of your fridge and suggests meals you can make with them.", ["Ingredient recognition from a photo", "Recipes based on what you have", "Step-by-step cooking"]), app="LifestyleApplication"),
+g("kuralab", "kuralab", "KuraLab", ("Araç", "Tool"),
+ ("Katılımcıları ekle, tek dokunuşla rastgele kazananı seç.", "KuraLab ile arkadaş grubunda, etkinlikte ya da sosyal medya yarışmasında birkaç saniyede kura çekersin.", ["Tek tek veya toplu isim ekleme", "Rastgele kazanan seçimi", "Çekiliş geçmişi"]),
+ ("Add the names and pick a random winner with one tap.", "KuraLab lets you run a draw in seconds, for a group of friends, an event or a social media giveaway.", ["Add names one by one or as a list", "Random winner selection", "Draw history"]), app="UtilitiesApplication"),
+g("nexusbot", "Nexus", "NexusBot", ("Finans", "Finance"),
+ ("Borsa ve kripto hesaplarını API ile bağla, emirlerini tek yerden ver.", "NexusBot, bağladığın hesaplarda alım satım emri oluşturmanı ve piyasayı takip etmeni sağlayan bir araçtır. Kararlar sana aittir; alım satım para kaybetme riski taşır.", ["API ile hesap bağlama", "Alım ve satım emri oluşturma", "Piyasa takibi"]),
+ ("Connect stock and crypto accounts by API and place orders in one place.", "NexusBot is a tool for placing buy and sell orders in the accounts you connect and for following the market. The decisions are yours, and trading carries a risk of losing money.", ["Connect accounts by API", "Create buy and sell orders", "Market tracking"]), app="FinanceApplication", icon="com.mfk.nexusbot"),
+g("moneyflow", "moneyflow", "MoneyFlow", ("Finans", "Finance"),
+ ("Gelirini ve giderini kolayca takip et.", "MoneyFlow, kişisel bütçeni tek yerden görmen için sade bir uygulama. Gelir ve giderlerini gir, özetine bak.", ["Gelir ve gider takibi", "Finansal özet", "Sade arayüz"]),
+ ("Keep track of your income and expenses.", "MoneyFlow is a simple app for seeing your personal budget in one place. Enter what you earn and spend, then check the summary.", ["Income and expense tracking", "Financial summary", "Simple interface"]), app="FinanceApplication"),
+g("camlink", "camlink", "CamLink", ("Araç", "Tool"),
+ ("USB kamera ve endoskopları telefonuna bağla.", "CamLink ile USB web kameralarını, endoskopları ve UVC uyumlu diğer cihazları bir OTG kablosuyla telefonuna ya da tabletine bağlar, görüntüyü canlı izlersin. Root gerekmez.", ["Canlı görüntü", "Fotoğraf ve video kaydı", "UVC uyumlu cihaz desteği"]),
+ ("Connect USB cameras and endoscopes to your phone.", "With CamLink you connect USB webcams, endoscopes and other UVC-compatible devices to your phone or tablet with an OTG cable and watch the picture live. No root needed.", ["Live view", "Photo and video capture", "Support for UVC devices"]), app="UtilitiesApplication"),
+g("obdix", "obdix", "OBDIX", ("Araç Teşhis", "Car Diagnostics"),
+ ("Aracının verilerini canlı izle, arıza kodlarını oku ve sil.", "OBDIX, OBD2 üzerinden aracının sensör verilerini telefonunda gösterir. Arıza kodlarını araştırmana ve bakım kayıtlarını tutmana da yardım eder.", ["Canlı araç verileri", "Arıza kodu okuma ve silme", "HUD modu ve göstergeler", "Bakım kayıtları"]),
+ ("Watch live car data and read or clear fault codes.", "OBDIX shows your car's sensor data on your phone over OBD2. It also helps you look up fault codes and keep maintenance records.", ["Live vehicle data", "Read and clear fault codes", "HUD mode and gauges", "Maintenance log"]), app="UtilitiesApplication"),
+g("smart-remote", "SmartRemote", "Smart Remote", ("Araç", "Tool"),
+ ("Android TV için kumanda uygulaması.", "Smart Remote ile Android TV'de yön, seçim ve geri tuşlarını kullanarak kolayca gezinirsin.", ["Android TV desteği", "Yön, OK ve geri tuşları", "Hızlı ve sade arayüz"]),
+ ("A remote control app for Android TV.", "Smart Remote lets you get around Android TV easily with direction, select and back keys.", ["Android TV support", "Direction, OK and back keys", "Fast, simple interface"]), app="UtilitiesApplication"),
+g("notlarim", "notlarim", "Notlarım", ("Not Alma", "Notes"),
+ ("Notlarını ve yapılacaklar listeni hızlıca tut.", "Notlarım, fikirlerini, listelerini ve önemli bilgilerini tek yerde toplayan sade bir not uygulaması.", ["Hızlı not oluşturma", "Yapılacaklar listesi", "Notlarda arama"]),
+ ("Keep your notes and to-do lists in one simple app.", "Notlarım is a clean note-taking app that keeps your ideas, lists and important information together.", ["Quick notes", "To-do lists", "Search in notes"]), app="BusinessApplication"),
 ]
